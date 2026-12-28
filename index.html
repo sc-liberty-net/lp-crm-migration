@@ -334,6 +334,41 @@ html:not(.js) .theme{display:none}
   .chip.rec,.newtag{color:#13213c;background:none;box-shadow:inset 0 0 0 1px #4a5161}
   :is(h2,h3,.eyebrow,.tags,.phase-head){break-after:avoid}
 }
+/* ---- depth (tools/depth/crm-migration.css) ---- */
+/* The CRM Migration Record: cards, tables and the filter raised off the sheet; quotes and name tags sunk into the cards.
+   Gap cards stay flat: they stand for something that isn't there. Recipe: tools/depth/DEPTH-PASS.md */
+:root{
+  --panel:#22355a;
+  --lit:inset 0 1px 0 rgba(168,198,238,.14);
+  --ringed:inset 0 0 0 1px rgba(168,198,238,.07);
+  --lift:0 1px 2px rgba(4,10,20,.5),0 6px 12px -4px rgba(2,6,14,.45),0 22px 40px -14px rgba(2,6,14,.85);
+  --lift-sm:0 1px 2px rgba(4,10,20,.5),0 8px 16px -8px rgba(2,6,14,.75);
+  --well:inset 0 1px 3px rgba(0,0,0,.5);
+}
+:root[data-look="light"]{
+  --panel:#fbf9f4;
+  --lit:inset 0 1px 0 rgba(255,255,255,.85);
+  --ringed:inset 0 0 0 1px #ddd5c3;
+  --lift:0 1px 2px rgba(19,33,60,.14),0 6px 12px -4px rgba(19,33,60,.14),0 22px 40px -14px rgba(19,33,60,.34);
+  --lift-sm:0 1px 2px rgba(19,33,60,.12),0 8px 16px -8px rgba(19,33,60,.3);
+  --well:inset 0 1px 3px rgba(19,33,60,.2);
+}
+@media screen{
+  /* :root three times: these must win over the light theme's outline rule */
+  :root:root:root .sheet{box-shadow:var(--lit),var(--lift)}
+  :root:root:root :is(.card,.tablewrap,.hop,.filter):not(.gapcard,.apparent){box-shadow:var(--lit),var(--ringed),var(--lift)}
+  :root:root:root :is(.gapnode > .card,.hop.apparent){box-shadow:none}
+  :root:root:root .vote > .card{box-shadow:var(--lit),var(--lift)}
+  :root:root:root .say{box-shadow:var(--well)}
+  :root[data-look="light"] .say{background:#ece6d8}
+  :root:root:root .tag:not(.kind){box-shadow:var(--well)}
+  .filter button,.theme,.sect,.totop{box-shadow:var(--lit),inset 0 0 0 1px var(--ctl),var(--lift-sm)}
+  .filter button[aria-pressed="true"]{box-shadow:var(--lift-sm)}
+  .filter .clear{box-shadow:none}
+  .filter select{box-shadow:inset 0 0 0 1px var(--ctl),var(--well)}
+  :is(.filter button,.theme,.sect,.totop):active{transform:translateY(1px)}
+  .pop{box-shadow:inset 0 0 0 1px var(--c-gold),var(--lift)}
+}
 </style>
 <script>
 (function(r){ r.classList.add('js'); try{ var t=localStorage.getItem('crm-theme'); if(t==='light'||t==='dark') r.dataset.look=t; }catch(e){}
