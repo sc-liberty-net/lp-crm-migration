@@ -337,6 +337,7 @@ html:not(.js) .theme{display:none}
 /* ---- depth (tools/depth/crm-migration.css) ---- */
 /* The CRM Migration Record: cards, tables and the filter raised off the sheet; quotes and name tags sunk into the cards.
    Gap cards stay flat: they stand for something that isn't there. Recipe: tools/depth/DEPTH-PASS.md */
+@media screen{ /* the colours too: outside it they undid the white panels on paper */
 :root{
   --panel:#22355a;
   --lit:inset 0 1px 0 rgba(168,198,238,.14);
@@ -353,7 +354,6 @@ html:not(.js) .theme{display:none}
   --lift-sm:0 1px 2px rgba(19,33,60,.12),0 8px 16px -8px rgba(19,33,60,.3);
   --well:inset 0 1px 3px rgba(19,33,60,.2);
 }
-@media screen{
   /* :root three times: these must win over the light theme's outline rule */
   :root:root:root .sheet{box-shadow:var(--lit),var(--lift)}
   :root:root:root :is(.card,.tablewrap,.hop,.filter):not(.gapcard,.apparent){box-shadow:var(--lit),var(--ringed),var(--lift)}
